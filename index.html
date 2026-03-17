@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Production Focus Lab</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            padding-top: 15%; 
+            background-color: #e8f5e9; /* Green */
+            transition: background-color 0.1s;
+        }
+        h1 { font-size: 3rem; }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="statusText">✅ Secure & Focused</h1>
+    <button id="fsBtn">Enter Fullscreen Mode</button>
+
+    <script>
+        const statusText = document.getElementById("statusText");
+        const btn = document.getElementById("fsBtn");
+
+        // Trigger Fullscreen on click (Browser requirement)
+        btn.addEventListener("click", () => {
+            document.documentElement.requestFullscreen().catch(err => {
+                console.error("Error entering fullscreen:", err);
+            });
+        });
+
+        // The Devs' Alarm System
+        const triggerAlarm = (eventName) => {
+            document.body.style.backgroundColor = "#ffebee"; // Turns Red
+            statusText.innerText = `❌ CAUGHT BY: ${eventName.toUpperCase()}`;
+            console.error(`SECURITY TRIPWIRE TRIGGERED: ${eventName}`);
+        };
+
+        // Aggressively listen for the exact events Google devs monitor
+        const trackingEvents = ['blur', 'visibilitychange', 'fullscreenchange'];
+        
+        trackingEvents.forEach(evt => {
+            window.addEventListener(evt, (e) => {
+                // Ignore the initial fullscreen entry, only catch exits/blurs
+                if (evt === 'fullscreenchange' && document.fullscreenElement !== null) return;
+                triggerAlarm(evt);
+            });
+        });
+    </script>
+
+</body>
+</html>
